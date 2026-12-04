@@ -25,3 +25,10 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Photos taken before 2026-10-15 are held back from the South Street Bridge
+# post for now. Delete these lines when the post includes them.
+static/images/philadelphiaFromTheSouthStreetBridge/IMG_2025*
+static/images/philadelphiaFromTheSouthStreetBridge/IMG_20260*
+static/images/philadelphiaFromTheSouthStreetBridge/IMG_2026100*
+static/images/philadelphiaFromTheSouthStreetBridge/IMG_2026101[0-4]*

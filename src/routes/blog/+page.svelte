@@ -2,7 +2,14 @@
   import BlogDescription from '$lib/blogDescription.svelte';
 </script>
 
-<BlogDescription 
+<BlogDescription
+  title="Philadelphia from the South Street Bridge"
+  link="philadelphiaFromTheSouthStreetBridge"
+  date="December 2, 2026"
+  excerpt=""
+/>
+
+<BlogDescription
   title="Understanding Transformers Part 2: Technical Details of Transformers"
   link="transformersPart2"
   date="January 4, 2023"
