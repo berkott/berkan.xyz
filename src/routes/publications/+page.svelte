@@ -4,8 +4,56 @@
 </script>
 
 <p class="mb-4">
-Updated May 10, 2025. See my <a href="https://scholar.google.com/citations?user=cAkhZCgAAAAJ">Google Scholar profile</a> for the most up-to-date record of my publications.
+Updated December 4, 2026. See my <a href="https://scholar.google.com/citations?user=cAkhZCgAAAAJ">Google Scholar profile</a> for the most up-to-date record of my publications.
 </p>
+
+<PaperDescription
+  title={'A "feature ODE" describing the learning behavior of shallow MLPs on simple functions'}
+  link="https://arxiv.org/pdf/2610.25652"
+  authors="Joseph Turnbull, Berkan Ottlik, Jamie Simon"
+  year="2026"
+  venue="ICML 2026 Workshop on High Dimensional Learning Dynamics (HiLD)"
+  rawBibtex={
+`@inproceedings{turnbull2026feature,
+  author = "Turnbull, Joseph and Ottlik, Berkan and Simon, Jamie",
+  title = "A \`\`feature ODE'' describing the learning behavior of shallow MLPs on simple functions",
+  booktitle = "ICML 2026 Workshop on High Dimensional Learning Dynamics (HiLD)",
+  year = "2026",
+  url = "https://arxiv.org/pdf/2610.25652"
+}`
+}
+>
+  <p>
+    We study the gradient flow training dynamics of two-layer multi-layer perceptrons (MLPs) on anisotropic Gaussian data. Even in this simple setting, solving the dynamics in full is notoriously difficult, so we try something different. We propose a "feature ODE" that might be intuitively expected to describe the learning dynamics of a shallow MLP. We find that MLPs trained to learn simple target functions (low-order Hermite polynomials and staircase functions) actually roughly follow the loss trajectories from this feature ODE. This agreement is a surprise because of the size of the simplification and the fact that it does not come from a rigorous chain of approximations. We discuss this surprise and speculate on its reasons and uses.
+  </p>
+</PaperDescription>
+
+<PaperDescription
+  title="There Will Be a Scientific Theory of Deep Learning"
+  link="https://arxiv.org/pdf/2604.21691"
+  authors="Jamie Simon, Daniel Kunin, Alexander Atanasov, Enric Boix-Adserà, Blake Bordelon, Jeremy Cohen, Nikhil Ghosh, Florentin Guth, Arthur Jacot, Mason Kamb, Dhruva Karkada, Eric J. Michaud, Berkan Ottlik, Joseph Turnbull"
+  year="2026"
+  venue="arXiv preprint arXiv:2604.21691"
+  rawBibtex={
+`@article{simon2026there,
+  author = "Simon, Jamie and Kunin, Daniel and Atanasov, Alexander and Boix-Adserà, Enric and Bordelon, Blake and Cohen, Jeremy and Ghosh, Nikhil and Guth, Florentin and Jacot, Arthur and Kamb, Mason and Karkada, Dhruva and Michaud, Eric J. and Ottlik, Berkan and Turnbull, Joseph",
+  title = "There Will Be a Scientific Theory of Deep Learning",
+  journal = "arXiv preprint arXiv:2604.21691",
+  year = "2026",
+  url = "https://arxiv.org/pdf/2604.21691"
+}`
+}
+>
+  <p>
+    In this paper, we make the case that a scientific theory of deep learning is emerging. By this we mean a theory which characterizes important properties and statistics of the training process, hidden representations, final weights, and performance of neural networks. We pull together major strands of ongoing research in deep learning theory and identify five growing bodies of work that point toward such a theory: (a) solvable idealized settings that provide intuition for learning dynamics in realistic systems; (b) tractable limits that reveal insights into fundamental learning phenomena; (c) simple mathematical laws that capture important macroscopic observables; (d) theories of hyperparameters that disentangle them from the rest of the training process, leaving simpler systems behind; and (e) universal behaviors shared across systems and settings which clarify which phenomena call for explanation.
+  </p>
+  <p>
+    Taken together, these bodies of work share certain broad traits: they are concerned with the dynamics of the training process; they primarily seek to describe coarse aggregate statistics; and they emphasize falsifiable quantitative predictions. We argue that the emerging theory is best thought of as a mechanics of the learning process, and suggest the name learning mechanics. We discuss the relationship between this mechanics perspective and other approaches for building a theory of deep learning, including the statistical and information-theoretic perspectives. In particular, we anticipate a symbiotic relationship between learning mechanics and mechanistic interpretability.
+  </p>
+  <p>
+    We also review and address common arguments that fundamental theory will not be possible or is not important. We conclude with a portrait of important open directions in learning mechanics and advice for beginners. We host further introductory materials, perspectives, and open questions at <a href="https://learningmechanics.pub">learningmechanics.pub</a>.
+  </p>
+</PaperDescription>
 
 <PaperDescription
   title="Gradient Flow Dynamics of Teacher-Student Distillation with the Squared Loss"
