@@ -14,18 +14,18 @@
     <p class="mt-0 text-xs text-center">(click image to swap)</p>
   </div>
   <div>
-    <p>I'm Berkan, AKA Berk. Reach out 😊!</p>
+    <p>I'm Berkan, AKA Berk. Reach out to chat.</p>
     <p>berkott3002 [at] gmail [dot] com</p>
   </div>
 </div>
 
-I am a scientist, developing theories of deep learning.
-
-In my private life, I love family, friends, staying healthy, gardening, water polo, the Beatles, playing piano, and more. 🐨✌️❤️.
+My current career goal is to make AI go well through technical research that can inform wise policies.
+<!-- In my private life, I love family, friends, staying healthy, gardening, water polo, the Beatles, playing piano, and more. 🐨✌️❤️. -->
 
 # Background
 
 ## PhD
+- Received a grant from [FAR.AI](https://www.far.ai/) through the Open-Weight Pretraining Safety Accelerator.
 - PhD student at The University of Pennsylvania. Grateful to be advised by [Surbhi Goel](https://www.surbhigoel.com/) and supported by the NSF GRFP.
 - Interning with [James Simon](https://james-simon.github.io/) at [Imbue](https://imbue.com/).
 - Data scientist intern at [Hawaii Farming](https://www.hawaiifarming.com/).
