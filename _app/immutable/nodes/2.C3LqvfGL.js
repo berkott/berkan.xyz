@@ -1,0 +1,1 @@
+import{t,a as e}from"../chunks/BgG9oD_z.js";import{c as p,r as i}from"../chunks/Drf4wVzR.js";import{s as d}from"../chunks/BuJWTfN4.js";var m=t('<div class="dashes-post"><!></div>');function l(o,r){var a=m(),s=p(a);d(s,()=>r.children),i(a),e(o,a)}export{l as component};

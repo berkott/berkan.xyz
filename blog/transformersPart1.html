@@ -8,22 +8,22 @@
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 		
-		<link href="../_app/immutable/assets/0._rxb3I7S.css" rel="stylesheet">
-		<link rel="modulepreload" href="../_app/immutable/entry/start.CtIGzjvl.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/CkVCRo9R.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/BuAUvOro.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/B_P4XA_-.js">
-		<link rel="modulepreload" href="../_app/immutable/entry/app.fBWwSYxp.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/D8__v_G3.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/hqIbxRWK.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/DKJMLC42.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/DAMHlmQC.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/BIEbWpQy.js">
-		<link rel="modulepreload" href="../_app/immutable/nodes/0.y76lJovX.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/DhGDfn95.js">
-		<link rel="modulepreload" href="../_app/immutable/nodes/8.B6Cfef_H.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/BntcpoEZ.js">
-		<link rel="modulepreload" href="../_app/immutable/chunks/wXsJu9Ig.js">
+		<link href="../_app/immutable/assets/0.D4iMloMh.css" rel="stylesheet">
+		<link rel="modulepreload" href="../_app/immutable/entry/start.L22MxRse.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/BKhQSJZG.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/Drf4wVzR.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/DpjJaoqO.js">
+		<link rel="modulepreload" href="../_app/immutable/entry/app.S9PncMpK.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/D-hOf671.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/DEMrbHPk.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/BgG9oD_z.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/DYUghHXX.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/Bz-VsfuT.js">
+		<link rel="modulepreload" href="../_app/immutable/nodes/0.wsyOLgQb.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/BuJWTfN4.js">
+		<link rel="modulepreload" href="../_app/immutable/nodes/9.cQz1x2e8.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/B-TJiJ8_.js">
+		<link rel="modulepreload" href="../_app/immutable/chunks/KV0tGeu8.js">
 	</head>
 	<body data-sveltekit-preload-data="hover">
 		<div style="display: contents"><!--[--><!--[--><!----><div class="max-w-[100ch] mx-auto px-4 mb-10"><nav class="flex flex-col md:flex-row md:items-center md:justify-between py-4 border-b border-olive mb-3"><a href="/" class="text-olive font-bold text-2xl md:text-2xl no-underline hover:underline mb-4 md:mb-0">Berkan</a> <div class="flex flex-col md:flex-row md:space-x-6 space-y-4 md:space-y-0"><a href="/blog" class="text-olive no-underline hover:underline">Blog</a> <a href="/projects" class="text-olive no-underline hover:underline">Projects</a> <a href="/publications" class="text-olive no-underline hover:underline">Publications</a> <a href="/digitalGarden" class="text-olive no-underline hover:underline">Digital Garden</a> <a href="/aisSeminar" class="text-olive no-underline hover:underline">UPenn AIS Seminar</a></div></nav> <div><!--[!--><!----><p><em><strong>WARNING:</strong> This post assumes you have a basic understanding of neural networks and specifically Recurrent Neural Networks (RNNs).</em></p> <p>There are some things in my life, that I’ve heard about many times, but never really understood. Transformers are one of those things. That’s why, in this series of posts, I’m going to give all the building blocks that took me from a decent understanding of neural networks and RNNs but no understanding of Transformers, to a basic technical understanding of Transformers. I’m going to start with the building blocks of Transformers, namely attention mechanisms. I’m going to base most of this post on the paper <a href="https://arxiv.org/pdf/1409.0473.pdf" rel="nofollow">Neural Machine Translation by Jointly Learning to Align and Translate</a>, which first introduced attention mechanisms in 2014 (the year Germany won the world cup 😃⚽️).</p> <p>I have not yet implemented this paper, but I found this <a href="https://github.com/bentrevett/pytorch-seq2seq/blob/master/3%20-%20Neural%20Machine%20Translation%20by%20Jointly%20Learning%20to%20Align%20and%20Translate.ipynb" rel="nofollow">good PyTorch implementation</a> online. I might come back to this post and add my own implementation 🙃.</p> <p>I want to start by giving relevant background to the problem this paper aims to address.</p> <h1>Neural Machine Translation</h1> <p>Neural machine translation aims to take an input sentence comprised of the input words <span class="math math-inline"><!----><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">x</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>x</mi><msub><mi>T</mi><mi>x</mi></msub></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{x} = (x_1, \ldots, x_{T_x})</annotation></semantics></math></span><!----></span> and translate it into an output sentence <span class="math math-inline"><!----><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">y</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>y</mi><mn>1</mn></msub><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><msub><mi>y</mi><msub><mi>T</mi><mi>y</mi></msub></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{y} = (y_1, \ldots, y_{T_y})</annotation></semantics></math></span><!----></span> in a different language, where  using only a single (<em>They say single in the paper but technically their model comprises of multiple neural networks as you will soon see. I guess sometimes these things are just a little vague, but I think you get the idea</em>), pretty large, neural network. I’m now going to introduce a recurring translation example used in the paper.</p> <p><strong>English Input Sentence:</strong></p> <blockquote><p>An admitting privilege is the right of a doctor to admit a patient to a hospital or a medical centre to carry out a diagnosis or a procedure, based on his status as a health care worker at a hospital.</p></blockquote> <p><strong>A Reference Translation:</strong></p> <blockquote><p>Le privilege d’admission est le droit d’un medecin, en vertu de son statut de membre soignant d’un hopital, d’admettre un patient dans un hopital ou un centre medical afin d’y delivrer un ´diagnostic ou un traitement.</p></blockquote> <p><em>Warning:</em> The accents on top of some of the letters have disappeared during the copy/paste.</p> <p>Now I don’t know French. So I’m just going to trust some of the authors analysis on the accuracy of their model’s translations. However, if I were trying to implement this myself on a lot of data, it would be really useful to automatically gauge how good a generated translation is. Luckily, there is something for this, called the <a href="https://aclanthology.org/P02-1040.pdf" rel="nofollow">BLEU Score</a>!</p> <h2>BLEU Score</h2> <p>The <a href="https://aclanthology.org/P02-1040.pdf" rel="nofollow">paper</a> does a really good job of explaining how they derived the BLEU score, I’m just going to give a brief overview.</p> <p>The core assumption that the BLEU (BiLingual Evaluation Understudy) score paper makes, is that the closer a machine translation is to a professional human translation, the better it is. So really all the BLEU score does is measure the <strong>closeness</strong> of a machine translation to one or more reference human translations.</p> <p>Essentially, BLEU tries to compare <span class="math math-inline"><!----><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mtext>-</mtext><mi>g</mi><mi>r</mi><mi>a</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">n \text{-} gram</annotation></semantics></math></span><!----></span> (basically just sequences of <span class="math math-inline"><!----><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><!----></span> characters) in the machine translation to the reference translations. There is also an added brevity penalty to avoid translations that are just really short. The equations below are for scoring texts with multiple sentences.</p> <div class="math math-display"><!----><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>L</mi><mi>E</mi><mi>U</mi><mo>=</mo><mi>B</mi><mi>P</mi><mo>⋅</mo><mi>exp</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>w</mi><mi>n</mi></msub><mi>log</mi><mo>⁡</mo><msub><mi>p</mi><mi>n</mi></msub><mo fence="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">BLEU = BP \cdot \exp \left ( \sum_{n=1}^N w_n \log{p_n} \right )</annotation></semantics></math></span><!----></div> <p>Where:</p> <div class="math math-display"><!----><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>B</mi><mi>P</mi><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>c</mi><mo>&gt;</mo><mi>r</mi></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><msup><mi>e</mi><mrow><mn>1</mn><mo>−</mo><mi>r</mi><mi mathvariant="normal">/</mi><mi>c</mi></mrow></msup></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mtext>if </mtext><mi>c</mi><mo>≤</mo><mi>r</mi></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">  BP = \begin{cases} 
@@ -34,18 +34,18 @@ fonction de son etat de sante.</p></blockquote> <p><strong>RNNencdec-50 Translat
 			
 			<script>
 				{
-					__sveltekit_d9x8zg = {
+					__sveltekit_ey0lx1 = {
 						base: new URL("..", location).pathname.slice(0, -1)
 					};
 
 					const element = document.currentScript.parentElement;
 
 					Promise.all([
-						import("../_app/immutable/entry/start.CtIGzjvl.js"),
-						import("../_app/immutable/entry/app.fBWwSYxp.js")
+						import("../_app/immutable/entry/start.L22MxRse.js"),
+						import("../_app/immutable/entry/app.S9PncMpK.js")
 					]).then(([kit, app]) => {
 						kit.start(app, element, {
-							node_ids: [0, 8],
+							node_ids: [0, 9],
 							data: [null,null],
 							form: null,
 							error: null
